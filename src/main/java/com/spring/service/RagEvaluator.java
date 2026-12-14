@@ -1,10 +1,14 @@
-package com.spring.rag;
+package com.spring.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.spring.model.GoldenQuestion;
+import com.spring.model.RetrievalMode;
+import com.spring.repository.NoteChunks;
+import com.spring.util.RagMetrics;
 import org.springframework.ai.document.Document;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,11 +24,8 @@ import java.util.stream.Collectors;
  * A chunk counts as relevant when its text contains one of the question's phrases,
  * so the golden set survives a re-chunk (ids change, phrases do not).
  */
-@Component
+@Service
 public class RagEvaluator {
-
-    record GoldenQuestion(String question, List<String> relevantPhrases) {
-    }
 
     private final HybridRetriever retriever;
     private final NoteChunks chunks;
@@ -43,7 +44,7 @@ public class RagEvaluator {
     /** mode → metric name → average over the golden set. */
     public Map<String, Map<String, Double>> evaluate(int k) {
         Map<String, Map<String, Double>> report = new LinkedHashMap<>();
-        for (HybridRetriever.Mode mode : HybridRetriever.Mode.values()) {
+        for (RetrievalMode mode : RetrievalMode.values()) {
             double recall = 0, precision = 0, hit = 0, mrr = 0, ndcg = 0;
             for (GoldenQuestion q : goldenSet) {
                 List<String> got = retriever.retrieve(q.question(), mode, k).stream().map(Document::getId).toList();

@@ -1,6 +1,6 @@
 package com.spring.service;
 
-import com.spring.rag.HybridRetriever;
+import com.spring.model.RetrievalMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
@@ -24,7 +24,7 @@ public class RagService {
         this.retriever = retriever;
     }
 
-    public String ask(String question, HybridRetriever.Mode mode){
+    public String ask(String question, RetrievalMode mode){
         List<Document> documents = retriever.retrieve(question, mode, 3);
 
         //documents.stream().map(Document::getFormattedContent).forEach(System.out::println);

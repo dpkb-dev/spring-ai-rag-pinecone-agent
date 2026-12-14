@@ -1,4 +1,4 @@
-package com.spring.rag;
+package com.spring.repository;
 
 import org.apache.lucene.analysis.Analyzer;
 import org.apache.lucene.analysis.standard.StandardAnalyzer;
@@ -15,7 +15,7 @@ import org.apache.lucene.search.ScoreDoc;
 import org.apache.lucene.store.ByteBuffersDirectory;
 import org.apache.lucene.store.Directory;
 import org.springframework.ai.document.Document;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -27,7 +27,7 @@ import java.util.List;
  * exact words count, rare words count more, long chunks get a small penalty.
  * The index lives in memory and is rebuilt at startup from NoteChunks.
  */
-@Component
+@Repository
 public class Bm25Index {
 
     private final Directory directory = new ByteBuffersDirectory();

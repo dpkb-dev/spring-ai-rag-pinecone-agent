@@ -1,10 +1,10 @@
-package com.spring.rag;
+package com.spring.repository;
 
 import org.springframework.ai.document.Document;
 import org.springframework.ai.reader.TextReader;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
@@ -17,7 +17,7 @@ import java.util.UUID;
  * DataLoader writes these chunks to Pinecone; the BM25 index reads the same chunks,
  * so a Pinecone hit and a BM25 hit for the same chunk share one id.
  */
-@Component
+@Repository
 public class NoteChunks {
 
     private final Map<String, Document> byId = new LinkedHashMap<>();

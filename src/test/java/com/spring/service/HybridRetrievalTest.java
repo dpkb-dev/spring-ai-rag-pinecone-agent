@@ -1,6 +1,8 @@
-package com.spring.rag;
+package com.spring.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.spring.repository.Bm25Index;
+import com.spring.repository.NoteChunks;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

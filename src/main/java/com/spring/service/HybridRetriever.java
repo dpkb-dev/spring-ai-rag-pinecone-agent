@@ -1,9 +1,12 @@
-package com.spring.rag;
+package com.spring.service;
 
+import com.spring.model.RetrievalMode;
+import com.spring.repository.Bm25Index;
+import com.spring.repository.NoteChunks;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -15,10 +18,8 @@ import java.util.Objects;
  * SEMANTIC (Pinecone, by meaning), LEXICAL (BM25, by exact words),
  * or HYBRID (both lists fused with Reciprocal Rank Fusion).
  */
-@Component
+@Service
 public class HybridRetriever {
-
-    public enum Mode { SEMANTIC, LEXICAL, HYBRID }
 
     /** RRF smoothing constant: keeps one retriever's rank 1 from outweighing agreement between both. */
     static final int RRF_K = 60;
@@ -33,7 +34,7 @@ public class HybridRetriever {
         this.chunks = chunks;
     }
 
-    public List<Document> retrieve(String question, Mode mode, int k) {
+    public List<Document> retrieve(String question, RetrievalMode mode, int k) {
         List<String> ids = switch (mode) {
             case SEMANTIC -> semanticIds(question, k);
             case LEXICAL -> bm25.search(question, k);

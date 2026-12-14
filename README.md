@@ -25,6 +25,25 @@ A Spring Boot + Spring AI service that answers questions from a notes file using
 | Vector store | Pinecone (index `springai3`, 768, cosine) |
 | Keyword search | Apache Lucene 9.12 (BM25, in memory) |
 
+## Project structure
+
+```
+com.spring
+├── Application.java
+├── controller/   RagRestController, AgentController   HTTP only
+├── service/      RagService          retrieve → prompt → LLM
+│                 HybridRetriever     semantic / lexical / hybrid (RRF)
+│                 RagEvaluator        golden set → metrics per mode
+│                 AgentService        tool-calling agent
+├── repository/   NoteChunks          notes → chunks with stable ids
+│                 Bm25Index           Lucene BM25 index in memory
+├── model/        RetrievalMode, GoldenQuestion
+├── tools/        NotesTools          @Tool methods for the agent
+├── config/       HttpTimeoutConfig   120s read timeout for Ollama calls
+├── beans/        DataLoader          one-time upsert of the chunks to Pinecone
+└── util/         RagMetrics          Recall, Precision, Hit rate, MRR, nDCG
+```
+
 ## Run locally
 
 1. Install [Ollama](https://ollama.com) and pull the embedding model (and the chat model if you want local chat):

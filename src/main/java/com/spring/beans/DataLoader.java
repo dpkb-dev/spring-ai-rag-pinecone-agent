@@ -1,6 +1,6 @@
 package com.spring.beans;
 
-import com.spring.rag.NoteChunks;
+import com.spring.repository.NoteChunks;
 import jakarta.annotation.PostConstruct;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;

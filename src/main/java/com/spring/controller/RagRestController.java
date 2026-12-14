@@ -1,8 +1,8 @@
 package com.spring.controller;
 
 
-import com.spring.rag.HybridRetriever;
-import com.spring.rag.RagEvaluator;
+import com.spring.model.RetrievalMode;
+import com.spring.service.RagEvaluator;
 import com.spring.service.RagService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,7 +24,7 @@ public class RagRestController {
     @GetMapping("/rag")
     public String ask(@RequestParam String question,
                       @RequestParam(defaultValue = "hybrid") String mode){
-        return ragService.ask(question, HybridRetriever.Mode.valueOf(mode.toUpperCase()));
+        return ragService.ask(question, RetrievalMode.valueOf(mode.toUpperCase()));
     }
 
     // Scores all three modes against the golden set (no LLM call, only retrieval)
