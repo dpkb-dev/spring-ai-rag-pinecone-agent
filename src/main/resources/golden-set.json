@@ -1,0 +1,22 @@
+[
+  { "question": "What happens when the user clicks Generate?",
+    "relevantPhrases": ["Clicks submit", "<form th:action"] },
+  { "question": "Which service method does the controller call to get the travel guidance?",
+    "relevantPhrases": ["openAIService.getTravelGuidance"] },
+  { "question": "How is the prompt built from the template and the parameters?",
+    "relevantPhrases": ["new PromptTemplate", "promptTemplate.render"] },
+  { "question": "Where is marked.parse used?",
+    "relevantPhrases": ["marked.parse"] },
+  { "question": "What are the budget tips for a medium budget?",
+    "relevantPhrases": ["Budget Tips (Medium Budget)"] },
+  { "question": "Which attractions does the guide suggest in Paris?",
+    "relevantPhrases": ["Louvre Museum"] },
+  { "question": "How does Thymeleaf put the AI response on the page?",
+    "relevantPhrases": ["th:text=\"${response}\""] },
+  { "question": "Which template file is used for the view?",
+    "relevantPhrases": ["**Template**"] },
+  { "question": "What does the controller add to the Model object?",
+    "relevantPhrases": ["adds ALL data to the Model object"] },
+  { "question": "How does the markdown answer turn into formatted HTML?",
+    "relevantPhrases": ["marked.js converts", "marked.parse"] }
+]

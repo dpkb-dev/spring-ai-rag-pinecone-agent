@@ -1,11 +1,10 @@
 package com.spring.service;
 
+import com.spring.rag.HybridRetriever;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.document.Document;
-import org.springframework.ai.vectorstore.SearchRequest;
-import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,17 +15,17 @@ public class RagService {
 
     private ChatClient chatClient;
 
-    private VectorStore vectorStore;
+    private HybridRetriever retriever;
 
     private static final Logger log = LoggerFactory.getLogger(RagService.class);
 
-    public RagService(ChatClient.Builder chatClientBuilder,VectorStore vectorStore) {
+    public RagService(ChatClient.Builder chatClientBuilder, HybridRetriever retriever) {
         this.chatClient = chatClientBuilder.build();
-        this.vectorStore = vectorStore;
+        this.retriever = retriever;
     }
 
-    public String ask(String question){
-        List<Document> documents = vectorStore.similaritySearch(SearchRequest.builder().topK(3).query(question).build());
+    public String ask(String question, HybridRetriever.Mode mode){
+        List<Document> documents = retriever.retrieve(question, mode, 3);
 
         //documents.stream().map(Document::getFormattedContent).forEach(System.out::println);
 
@@ -34,9 +33,8 @@ public class RagService {
                 d.getScore(),
                 d.getText().substring(0, Math.min(40, d.getText().length())).replaceAll("\\s+", " ")));*/
 
-        log.info("Found {} documents for question: {}", documents.size(), question);
-        documents.forEach(d -> log.info("score={} text={}",
-                String.format("%.3f", d.getScore()),
+        log.info("Found {} documents ({}) for question: {}", documents.size(), mode, question);
+        documents.forEach(d -> log.info("text={}",
                 d.getText().substring(0, Math.min(40, d.getText().length())).replaceAll("\\s+", " ")));
 
         if(documents.isEmpty()){
