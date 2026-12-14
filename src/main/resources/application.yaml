@@ -1,0 +1,41 @@
+spring:
+  ai:
+    # Which provider serves each model. Chat = OpenAI, embedding stays Ollama
+    # (Pinecone index springai3 holds 768-dim nomic-embed-text vectors).
+    # To go back to local chat: set chat to ollama.
+    model:
+      chat: openai
+      embedding: ollama
+
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.2:3b
+          timeout: 120s
+      embedding:
+        options:
+          model: nomic-embed-text
+
+    vectorstore:
+        pinecone:
+          api-key: ${PINECONE_API_KEY}
+          index-name: springai3
+
+spring.autoconfigure.exclude:
+  - org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration
+
+data:
+  loader:
+    enabled: false
+
+server:
+  port: 8080
+
+
